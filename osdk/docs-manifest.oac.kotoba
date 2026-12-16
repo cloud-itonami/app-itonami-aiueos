@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-aiueos
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.aiueosdappontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-aiueos")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 853)
+    (:md/sha256 "335af69ed110c774973b57cc70c52729656ab771191faaea14538e684e9084db"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "apps/session/README.md")
+    (:md/role :readme)
+    (:md/bytes 6023)
+    (:md/sha256 "62c1b6039e373f03b5c76c57f3cb34486f06ddf4747bd6c3cff0411d39dd4a8d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "distributions/README.md")
+    (:md/role :readme)
+    (:md/bytes 2386)
+    (:md/sha256 "89e59d7e229cabe7de125ff96beef0d9bbb1e907c564a667401c7508d9416e9a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "examples/computer/backing/README.md")
+    (:md/role :readme)
+    (:md/bytes 5018)
+    (:md/sha256 "b447602d324edc589e7e4341999f389dad1257cdd45b4cb34c38df9191753571"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1233)
+    (:md/sha256 "65b5d88402b45c00fb765a07124c62d06a4ba89bf5fa1ad086cf14c19442a622"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/profiles/aiueos-cfree/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2177)
+    (:md/sha256 "e47418b86210b98739fdbf4509aaf6a85081937e40f9349a9f2ed8e84a475874"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "hermes/profiles/aiueos-handoff/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 3318)
+    (:md/sha256 "a627c5c07cc1dd7811ea5a1db5ccae49e8af88b3d7bcb7e898a98928629e833c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "hermes/profiles/linux-parity/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 3583)
+    (:md/sha256 "cd1af85a5f733a4994dff479d1aa009db31cb94175e8e47479019386a73b6d50"))
+
+)

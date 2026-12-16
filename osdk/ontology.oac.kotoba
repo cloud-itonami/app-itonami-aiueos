@@ -2,107 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.aiueosdappshell.ontology
+(ontology cloud.itonami.aiueosdappontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-aiueos")
-  (:iri-base "https://itonami.cloud/ns/aiueos-dapp-shell#")
+  (:iri-base "https://itonami.cloud/ns/aiueos-dapp-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :aiueos-dapp-shell/SessionApp
+  (class :aiueos-dapp-ontology/SessionApp
     (:extends [:kotoba/Resource])
-    (:implements [:aiueos-dapp-shell/DomainGovernedArtifact])
-    (:primary-key :aiueos-dapp-shell/entityId)
-    (:required [:aiueos-dapp-shell/entityId :aiueos-dapp-shell/appName :aiueos-dapp-shell/entryPoint :aiueos-dapp-shell/sourceRoot :aiueos-dapp-shell/isActive :aiueos-dapp-shell/lastDeployedAt])
-    (:invariant "A SessionApp must have a valid entryPoint and non-empty sourceRoot before isActive can be set to true.")
-    (:meaning "Governs the lifecycle states of a SessionApp from registration through deployment to archival."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :aiueos-dapp-ontology/entityId)
+    (:required [:aiueos-dapp-ontology/entityId :aiueos-dapp-ontology/appName :aiueos-dapp-ontology/entryPoint :aiueos-dapp-ontology/presenterModule :aiueos-dapp-ontology/isActive :aiueos-dapp-ontology/lastDeployedAt])
+    (:invariant "A SessionApp must have exactly one active Distribution link at any point in time.")
+    (:meaning "governs the lifecycle states of a session app from registration through deployment to deactivation"))
 
-  (class :aiueos-dapp-shell/Distribution
+  (class :aiueos-dapp-ontology/Distribution
     (:extends [:kotoba/Resource])
-    (:implements [:aiueos-dapp-shell/DomainGovernedArtifact])
-    (:primary-key :aiueos-dapp-shell/entityId)
-    (:required [:aiueos-dapp-shell/entityId :aiueos-dapp-shell/distributionName :aiueos-dapp-shell/manifestPath :aiueos-dapp-shell/version :aiueos-dapp-shell/isPublished :aiueos-dapp-shell/publishedAt])
-    (:invariant "A Distribution with isPublished=true must have a non-null publishedAt and a version matching semver format.")
-    (:meaning "Ensures that published distributions have consistent version strings and valid manifest paths."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :aiueos-dapp-ontology/entityId)
+    (:required [:aiueos-dapp-ontology/entityId :aiueos-dapp-ontology/distributionName :aiueos-dapp-ontology/manifestPath :aiueos-dapp-ontology/version :aiueos-dapp-ontology/isPublished :aiueos-dapp-ontology/publishedAt])
+    (:invariant "A Distribution's version string must be a valid semver and must not decrease between successive publications.")
+    (:meaning "ensures that published distributions maintain manifest consistency and version monotonicity"))
 
-  (class :aiueos-dapp-shell/ComputerExample
+  (class :aiueos-dapp-ontology/SourceArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:aiueos-dapp-shell/DomainGovernedArtifact])
-    (:primary-key :aiueos-dapp-shell/entityId)
-    (:required [:aiueos-dapp-shell/entityId :aiueos-dapp-shell/exampleName :aiueos-dapp-shell/ednConfigPath :aiueos-dapp-shell/watSourcePath :aiueos-dapp-shell/hasBackingContainer])
-    (:invariant "A ComputerExample with hasBackingContainer=true must reference a SourceArtifact whose language is 'Dockerfile' or 'shell'.")
-    (:meaning "Enforces safety constraints on computer examples, particularly those involving backing containers."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :aiueos-dapp-ontology/entityId)
+    (:required [:aiueos-dapp-ontology/entityId :aiueos-dapp-ontology/filePath :aiueos-dapp-ontology/language :aiueos-dapp-ontology/sizeBytes :aiueos-dapp-ontology/checksum :aiueos-dapp-ontology/lastModifiedAt])
+    (:invariant "Every SourceArtifact must have a non-empty checksum and a filePath that resolves within the repository root.")
+    (:meaning "tracks the origin and integrity of source artifacts within the repository tree"))
 
-  (class :aiueos-dapp-shell/MaintainerProfile
+  (class :aiueos-dapp-ontology/ComputerExample
     (:extends [:kotoba/Resource])
-    (:implements [:aiueos-dapp-shell/DomainGovernedArtifact])
-    (:primary-key :aiueos-dapp-shell/entityId)
-    (:required [:aiueos-dapp-shell/entityId :aiueos-dapp-shell/profileName :aiueos-dapp-shell/soulPath :aiueos-dapp-shell/configPath :aiueos-dapp-shell/cronJobCount :aiueos-dapp-shell/lastSyncedAt])
-    (:invariant "A MaintainerProfile must reference at least one Distribution, and all referenced distributions must exist in the ontology.")
-    (:meaning "Maintains referential integrity between Hermes maintainer profiles and their managed distributions."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :aiueos-dapp-ontology/entityId)
+    (:required [:aiueos-dapp-ontology/entityId :aiueos-dapp-ontology/exampleName :aiueos-dapp-ontology/hasBackingContainer :aiueos-dapp-ontology/policyFile :aiueos-dapp-ontology/wasmModule :aiueos-dapp-ontology/isSandboxed])
+    (:invariant "A ComputerExample with isSandboxed=false must have a corresponding policyFile that explicitly permits the declared operations.")
+    (:meaning "enforces sandboxing and policy compliance for computer-use examples"))
 
-  (class :aiueos-dapp-shell/SourceArtifact
+  (class :aiueos-dapp-ontology/MaintainerProfile
     (:extends [:kotoba/Resource])
-    (:implements [:aiueos-dapp-shell/DomainGovernedArtifact])
-    (:primary-key :aiueos-dapp-shell/entityId)
-    (:required [:aiueos-dapp-shell/entityId :aiueos-dapp-shell/filePath :aiueos-dapp-shell/language :aiueos-dapp-shell/sizeBytes :aiueos-dapp-shell/isGenerated :aiueos-dapp-shell/lastModifiedAt])
-    (:invariant "A SourceArtifact's language field must be one of: ClojureScript, EDN, WAT, Python, YAML, JSON, HTML, Markdown, Dockerfile, shell.")
-    (:meaning "Tracks the origin and language classification of every SourceArtifact within the dapp shell."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :aiueos-dapp-ontology/entityId)
+    (:required [:aiueos-dapp-ontology/entityId :aiueos-dapp-ontology/profileName :aiueos-dapp-ontology/soulPath :aiueos-dapp-ontology/configPath :aiueos-dapp-ontology/cronJobCount :aiueos-dapp-ontology/lastSyncedAt])
+    (:invariant "A MaintainerProfile's lastSyncedAt timestamp must be greater than or equal to the most recent modification timestamp of any linked SourceArt")
+    (:meaning "maintains consistency between Hermes profile definitions and the repository state"))
 
-  (relation :aiueos-dapp-shell/sessionAppContainsSource
-    (:from :aiueos-dapp-shell/SessionApp)
-    (:to :aiueos-dapp-shell/SourceArtifact)
-    (:foreign-key :aiueos-dapp-shell/entityId))
+  (class :aiueos-dapp-ontology/OntologyMetadata
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :aiueos-dapp-ontology/entityId)
+    (:required [:aiueos-dapp-ontology/entityId :aiueos-dapp-ontology/ontologyVersion :aiueos-dapp-ontology/sdkManifestPath :aiueos-dapp-ontology/kotobaSpecPath :aiueos-dapp-ontology/isValidated :aiueos-dapp-ontology/validatedAt])
+    (:invariant "An OntologyMetadata with isValidated=true must have a validatedAt timestamp that is after the ontologyVersion was last modified.")
+    (:meaning "ensures the ontology specification conforms to Kotoba S-form and OSDK maker requirements"))
 
-  (relation :aiueos-dapp-shell/distributionBundlesSession
-    (:from :aiueos-dapp-shell/Distribution)
-    (:to :aiueos-dapp-shell/SessionApp)
-    (:foreign-key :aiueos-dapp-shell/entityId))
+  (relation :aiueos-dapp-ontology/sessionAppBelongsToDistribution
+    (:from :aiueos-dapp-ontology/SessionApp)
+    (:to :aiueos-dapp-ontology/Distribution)
+    (:foreign-key :aiueos-dapp-ontology/entityId))
 
-  (relation :aiueos-dapp-shell/computerExampleUsesSource
-    (:from :aiueos-dapp-shell/ComputerExample)
-    (:to :aiueos-dapp-shell/SourceArtifact)
-    (:foreign-key :aiueos-dapp-shell/entityId))
+  (relation :aiueos-dapp-ontology/sourceArtifactFeedsSessionApp
+    (:from :aiueos-dapp-ontology/SourceArtifact)
+    (:to :aiueos-dapp-ontology/SessionApp)
+    (:foreign-key :aiueos-dapp-ontology/entityId))
 
-  (relation :aiueos-dapp-shell/maintainerProfileManagesDistribution
-    (:from :aiueos-dapp-shell/MaintainerProfile)
-    (:to :aiueos-dapp-shell/Distribution)
-    (:foreign-key :aiueos-dapp-shell/entityId))
+  (relation :aiueos-dapp-ontology/computerExampleUsesDistribution
+    (:from :aiueos-dapp-ontology/ComputerExample)
+    (:to :aiueos-dapp-ontology/Distribution)
+    (:foreign-key :aiueos-dapp-ontology/entityId))
 
-  (relation :aiueos-dapp-shell/sourceArtifactBelongsToApp
-    (:from :aiueos-dapp-shell/SourceArtifact)
-    (:to :aiueos-dapp-shell/SessionApp)
-    (:foreign-key :aiueos-dapp-shell/entityId))
+  (relation :aiueos-dapp-ontology/maintainerProfileManagesSessionApp
+    (:from :aiueos-dapp-ontology/MaintainerProfile)
+    (:to :aiueos-dapp-ontology/SessionApp)
+    (:foreign-key :aiueos-dapp-ontology/entityId))
 
-  (action :aiueos-dapp-shell/register-session-app
-    (:target :aiueos-dapp-shell/SessionApp)
+  (relation :aiueos-dapp-ontology/ontologyMetadataDescribesSourceArtifact
+    (:from :aiueos-dapp-ontology/OntologyMetadata)
+    (:to :aiueos-dapp-ontology/SourceArtifact)
+    (:foreign-key :aiueos-dapp-ontology/entityId))
+
+  (cross-relation :aiueos-dapp-ontology/aiueosDappOntologyToRepositoryAnchor
+    (:from :aiueos-dapp-ontology/SessionApp)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :aiueos-dapp-ontology/repositoryAnchorId))
+
+  (cross-relation :aiueos-dapp-ontology/aiueosDappOntologyToCanonicalParent
+    (:from :aiueos-dapp-ontology/SessionApp)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :aiueos-dapp-ontology/canonicalTargetId))
+
+  (action :aiueos-dapp-ontology/register-session-app
+    (:target :aiueos-dapp-ontology/SessionApp)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new session application within the aiueos dapp shell, validating its entry point and source root."))
+    (:meaning "Registers a new session app with its entry point, presenter module, and initial deployment state."))
 
-  (action :aiueos-dapp-shell/publish-distribution
-    (:target :aiueos-dapp-shell/Distribution)
+  (action :aiueos-dapp-ontology/publish-distribution
+    (:target :aiueos-dapp-ontology/Distribution)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a distribution package as published and records the publication timestamp."))
+    (:meaning "Marks a distribution as published, records the publication timestamp, and validates the manifest."))
 
-  (action :aiueos-dapp-shell/validate-computer-example
-    (:target :aiueos-dapp-shell/ComputerExample)
+  (action :aiueos-dapp-ontology/sync-maintainer-profile
+    (:target :aiueos-dapp-ontology/MaintainerProfile)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs validation checks on a computer example's EDN config and WAT source for correctness."))
+    (:meaning "Synchronizes a Hermes maintainer profile by refreshing SOUL, config, and cron job definitions from the repository."))
 
-  (action :aiueos-dapp-shell/sync-maintainer-profile
-    (:target :aiueos-dapp-shell/MaintainerProfile)
+  (action :aiueos-dapp-ontology/validate-computer-example
+    (:target :aiueos-dapp-ontology/ComputerExample)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Synchronizes a Hermes maintainer profile's SOUL, config, and cron job definitions against the repository."))
+    (:meaning "Runs validation checks on a computer example including policy compliance, WASM module integrity, and sandbox configuration."))
 
-  (action :aiueos-dapp-shell/index-source-artifact
-    (:target :aiueos-dapp-shell/SourceArtifact)
+  (action :aiueos-dapp-ontology/index-source-artifact
+    (:target :aiueos-dapp-ontology/SourceArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Indexes a source artifact by computing its size, detecting generated status, and recording modification time."))
+    (:meaning "Computes and stores the SHA-256 checksum for a source artifact and links it to the relevant session app."))
+
+  (action :aiueos-dapp-ontology/validate-ontology-metadata
+    (:target :aiueos-dapp-ontology/OntologyMetadata)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes full ontology validation including Kotoba S-form conformance, SDK manifest checks, and cross-reference integrity."))
 
 )

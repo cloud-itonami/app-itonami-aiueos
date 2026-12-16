@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SessionApp } from './SessionApp.js';
-import type { MaintainerProfile } from './MaintainerProfile.js';
+import type { ComputerExample } from './ComputerExample.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +18,7 @@ import type {
 
 export namespace Distribution {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'distributionName'
     | 'egressPermitted'
@@ -26,17 +27,25 @@ export namespace Distribution {
     | 'governanceStatus'
     | 'isPublished'
     | 'manifestPath'
+    | 'ontologyVerificationState'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'version';
 
   export interface Links {
-    readonly bundledSessionApps: SessionApp.ObjectSet;
-    readonly managingProfile: $SingleLinkAccessor<MaintainerProfile>;
+    readonly distribution: $SingleLinkAccessor<SessionApp>;
+    readonly distributionRef3: $SingleLinkAccessor<ComputerExample>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +97,21 @@ export namespace Distribution {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +160,8 @@ export interface Distribution extends $ObjectTypeDefinition {
     strictProps: Distribution.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Distribution';
-    description: 'A distributable package definition for aiueos or awai, specifying build and release metadata.';
-    displayName: 'Distribution Package';
+    description: 'A packaged distribution artifact (e.g., aiueos or awai) that bundles session apps and resources for deployment.';
+    displayName: 'Distribution';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +169,25 @@ export interface Distribution extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bundledSessionApps: $ObjectMetadata.Link<SessionApp, true>;
-      managingProfile: $ObjectMetadata.Link<MaintainerProfile, false>;
+      distribution: $ObjectMetadata.Link<SessionApp, false>;
+      distributionRef3: $ObjectMetadata.Link<ComputerExample, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +239,21 @@ export interface Distribution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/aiueos-dapp-shell-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/aiueos-dapp-ontology-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-aiueos-v1';
 /**

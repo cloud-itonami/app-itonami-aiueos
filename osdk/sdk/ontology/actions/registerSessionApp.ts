@@ -17,6 +17,12 @@ export namespace registerSessionApp {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -65,10 +71,22 @@ export namespace registerSessionApp {
       nullable: true;
       type: 'timestamp';
     };
-    sourceRoot: {
-      displayName: 'SourceRoot';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    presenterModule: {
+      displayName: 'PresenterModule';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,12 @@ export namespace registerSessionApp {
   };
 
   /**
-   * Registers a new session application within the aiueos dapp shell, validating its entry point and source root.
+   * Registers a new session app with its entry point, presenter module, and initial deployment state.
    */
   export interface Params {
     readonly appName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +127,11 @@ export namespace registerSessionApp {
 
     readonly lastDeployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sourceRoot: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly presenterModule: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerSessionApp {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new session application within the aiueos dapp shell, validating its entry point and source root.
+     * Registers a new session app with its entry point, presenter module, and initial deployment state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSessionApp.Params,
@@ -132,13 +156,14 @@ export namespace registerSessionApp {
 }
 
 /**
- * Registers a new session application within the aiueos dapp shell, validating its entry point and source root.
+ * Registers a new session app with its entry point, presenter module, and initial deployment state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} appName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -147,14 +172,16 @@ export namespace registerSessionApp {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastDeployedAt]
- * @param {ActionParam.PrimitiveType<"string">} sourceRoot
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} presenterModule
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerSessionApp extends ActionDefinition<registerSessionApp.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSessionApp';
-    description: 'Registers a new session application within the aiueos dapp shell, validating its entry point and source root.';
+    description: 'Registers a new session app with its entry point, presenter module, and initial deployment state.';
     displayName: 'Register Session App';
     modifiedEntities: {
       SessionApp: {

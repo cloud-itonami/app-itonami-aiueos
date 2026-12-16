@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-aiueos under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objSessionApp = defineObject({
   apiName: "SessionApp",
-  displayName: "Session Application",
-  pluralDisplayName: "Session Applications",
-  description: "A deployable session application within the aiueos dapp shell, containing ClojureScript sources and HTML entry points.",
+  displayName: "Session App",
+  pluralDisplayName: "Session Apps",
+  description: "A deployable session application within the aiueos dapp, backed by ClojureScript sources and HTML entry points.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,13 +136,16 @@ export const objSessionApp = defineObject({
     entityId: str(),
     appName: str(),
     entryPoint: str(),
-    sourceRoot: str(),
+    presenterModule: str(),
     isActive: bool(),
     lastDeployedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,9 +153,9 @@ export const objSessionApp = defineObject({
 
 export const objDistribution = defineObject({
   apiName: "Distribution",
-  displayName: "Distribution Package",
-  pluralDisplayName: "Distribution Packages",
-  description: "A distributable package definition for aiueos or awai, specifying build and release metadata.",
+  displayName: "Distribution",
+  pluralDisplayName: "Distributions",
+  description: "A packaged distribution artifact (e.g., aiueos or awai) that bundles session apps and resources for deployment.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -119,10 +166,40 @@ export const objDistribution = defineObject({
     version: str(),
     isPublished: bool(),
     publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSourceArtifact = defineObject({
+  apiName: "SourceArtifact",
+  displayName: "Source Artifact",
+  pluralDisplayName: "Source Artifacts",
+  description: "A source file or module within the repository that contributes to the build of session apps or distributions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    filePath: str(),
+    language: str(),
+    sizeBytes: int(),
+    checksum: str(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,22 +207,26 @@ export const objDistribution = defineObject({
 
 export const objComputerExample = defineObject({
   apiName: "ComputerExample",
-  displayName: "Computer Use Example",
-  pluralDisplayName: "Computer Use Examples",
-  description: "An example configuration and backing container for computer-use scenarios within the aiueos ecosystem.",
+  displayName: "Computer Example",
+  pluralDisplayName: "Computer Examples",
+  description: "An example demonstrating computer-use capabilities with backing container, policy, and WASM modules.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     exampleName: str(),
-    ednConfigPath: str(),
-    watSourcePath: str(),
     hasBackingContainer: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    policyFile: str(),
+    wasmModule: str(),
+    isSandboxed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,7 +236,7 @@ export const objMaintainerProfile = defineObject({
   apiName: "MaintainerProfile",
   displayName: "Maintainer Profile",
   pluralDisplayName: "Maintainer Profiles",
-  description: "A Hermes maintainer profile defining SOUL, config, cron jobs, and scripts for aiueos operations.",
+  description: "A Hermes maintainer profile defining SOUL, config, cron jobs, and scripts for automated operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -166,43 +247,72 @@ export const objMaintainerProfile = defineObject({
     configPath: str(),
     cronJobCount: int(),
     lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSourceArtifact = defineObject({
-  apiName: "SourceArtifact",
-  displayName: "Source Artifact",
-  pluralDisplayName: "Source Artifacts",
-  description: "A source file or artifact within the aiueos dapp repository, tracked by path and language.",
+export const objOntologyMetadata = defineObject({
+  apiName: "OntologyMetadata",
+  displayName: "Ontology Metadata",
+  pluralDisplayName: "Ontology Metadatas",
+  description: "Metadata record describing the OSDK ontology definition, SDK manifest, and Kotoba S-form specification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    filePath: str(),
-    language: str(),
-    sizeBytes: int(),
-    isGenerated: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    ontologyVersion: str(),
+    sdkManifestPath: str(),
+    kotobaSpecPath: str(),
+    isValidated: bool(),
+    validatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSessionAppContainsSource = defineLink({
-  apiName: "sessionAppContainsSource",
+export const linkSessionAppBelongsToDistribution = defineLink({
+  apiName: "sessionAppBelongsToDistribution",
   one: {
     object: objSessionApp,
+    metadata: {
+      apiName: "sessionApps",
+      displayName: "sessionApps",
+      pluralDisplayName: "sessionApps",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDistribution,
+    metadata: {
+      apiName: "distribution",
+      displayName: "distribution",
+      pluralDisplayName: "distribution",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSourceArtifactFeedsSessionApp = defineLink({
+  apiName: "sourceArtifactFeedsSessionApp",
+  one: {
+    object: objSourceArtifact,
     metadata: {
       apiName: "sourceArtifacts",
       displayName: "sourceArtifacts",
@@ -211,120 +321,143 @@ export const linkSessionAppContainsSource = defineLink({
     },
   },
   toMany: {
-    object: objSourceArtifact,
-    metadata: {
-      apiName: "containingSessionApp",
-      displayName: "containingSessionApp",
-      pluralDisplayName: "containingSessionApp",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkDistributionBundlesSession = defineLink({
-  apiName: "distributionBundlesSession",
-  one: {
-    object: objDistribution,
-    metadata: {
-      apiName: "bundledSessionApps",
-      displayName: "bundledSessionApps",
-      pluralDisplayName: "bundledSessionApps",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objSessionApp,
     metadata: {
-      apiName: "bundlingDistribution",
-      displayName: "bundlingDistribution",
-      pluralDisplayName: "bundlingDistribution",
+      apiName: "sessionApp",
+      displayName: "sessionApp",
+      pluralDisplayName: "sessionApp",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkComputerExampleUsesSource = defineLink({
-  apiName: "computerExampleUsesSource",
+export const linkComputerExampleUsesDistribution = defineLink({
+  apiName: "computerExampleUsesDistribution",
   one: {
     object: objComputerExample,
     metadata: {
-      apiName: "referencedSources",
-      displayName: "referencedSources",
-      pluralDisplayName: "referencedSources",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSourceArtifact,
-    metadata: {
-      apiName: "referencedByComputerExample",
-      displayName: "referencedByComputerExample",
-      pluralDisplayName: "referencedByComputerExample",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkMaintainerProfileManagesDistribution = defineLink({
-  apiName: "maintainerProfileManagesDistribution",
-  one: {
-    object: objMaintainerProfile,
-    metadata: {
-      apiName: "managedDistributions",
-      displayName: "managedDistributions",
-      pluralDisplayName: "managedDistributions",
+      apiName: "computerExamples",
+      displayName: "computerExamples",
+      pluralDisplayName: "computerExamples",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDistribution,
     metadata: {
-      apiName: "managingProfile",
-      displayName: "managingProfile",
-      pluralDisplayName: "managingProfile",
+      apiName: "distributionRef3",
+      displayName: "distributionRef3",
+      pluralDisplayName: "distributionRef3",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSourceArtifactBelongsToApp = defineLink({
-  apiName: "sourceArtifactBelongsToApp",
+export const linkMaintainerProfileManagesSessionApp = defineLink({
+  apiName: "maintainerProfileManagesSessionApp",
   one: {
-    object: objSourceArtifact,
+    object: objMaintainerProfile,
     metadata: {
-      apiName: "belongingSessionApps",
-      displayName: "belongingSessionApps",
-      pluralDisplayName: "belongingSessionApps",
+      apiName: "managedSessionApps",
+      displayName: "managedSessionApps",
+      pluralDisplayName: "managedSessionApps",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSessionApp,
     metadata: {
-      apiName: "owningSourceArtifact",
-      displayName: "owningSourceArtifact",
-      pluralDisplayName: "owningSourceArtifact",
+      apiName: "maintainerProfile",
+      displayName: "maintainerProfile",
+      pluralDisplayName: "maintainerProfile",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkOntologyMetadataDescribesSourceArtifact = defineLink({
+  apiName: "ontologyMetadataDescribesSourceArtifact",
+  one: {
+    object: objOntologyMetadata,
+    metadata: {
+      apiName: "describedSourceArtifacts",
+      displayName: "describedSourceArtifacts",
+      pluralDisplayName: "describedSourceArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSourceArtifact,
+    metadata: {
+      apiName: "ontologyMetadata",
+      displayName: "ontologyMetadata",
+      pluralDisplayName: "ontologyMetadata",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "aiueosDappOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "aiueosDappOntologyGovernedRecords",
+      displayName: "aiueosDappOntologyGovernedRecords",
+      pluralDisplayName: "aiueosDappOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSessionApp,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "aiueosDappOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "aiueosDappOntologyDomainItems",
+      displayName: "aiueosDappOntologyDomainItems",
+      pluralDisplayName: "aiueosDappOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSessionApp,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterSessionApp = defineCreateObjectAction({
   objectType: objSessionApp,
   apiName: "register-session-app",
   displayName: "Register Session App",
-  description: "Registers a new session application within the aiueos dapp shell, validating its entry point and source root.",
+  description: "Registers a new session app with its entry point, presenter module, and initial deployment state.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     appName: reqStr(),
     entryPoint: reqStr(),
-    sourceRoot: reqStr(),
+    presenterModule: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -337,7 +470,7 @@ export const actionPublishDistribution = defineCreateObjectAction({
   objectType: objDistribution,
   apiName: "publish-distribution",
   displayName: "Publish Distribution",
-  description: "Marks a distribution package as published and records the publication timestamp.",
+  description: "Marks a distribution as published, records the publication timestamp, and validates the manifest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -352,30 +485,11 @@ export const actionPublishDistribution = defineCreateObjectAction({
   },
 });
 
-export const actionValidateComputerExample = defineCreateObjectAction({
-  objectType: objComputerExample,
-  apiName: "validate-computer-example",
-  displayName: "Validate Computer Example",
-  description: "Runs validation checks on a computer example's EDN config and WAT source for correctness.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    exampleName: reqStr(),
-    ednConfigPath: reqStr(),
-    watSourcePath: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
 export const actionSyncMaintainerProfile = defineCreateObjectAction({
   objectType: objMaintainerProfile,
   apiName: "sync-maintainer-profile",
   displayName: "Sync Maintainer Profile",
-  description: "Synchronizes a Hermes maintainer profile's SOUL, config, and cron job definitions against the repository.",
+  description: "Synchronizes a Hermes maintainer profile by refreshing SOUL, config, and cron job definitions from the repository.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -390,17 +504,55 @@ export const actionSyncMaintainerProfile = defineCreateObjectAction({
   },
 });
 
+export const actionValidateComputerExample = defineCreateObjectAction({
+  objectType: objComputerExample,
+  apiName: "validate-computer-example",
+  displayName: "Validate Computer Example",
+  description: "Runs validation checks on a computer example including policy compliance, WASM module integrity, and sandbox configuration.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    exampleName: reqStr(),
+    hasBackingContainer: reqBool(),
+    policyFile: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionIndexSourceArtifact = defineCreateObjectAction({
   objectType: objSourceArtifact,
   apiName: "index-source-artifact",
   displayName: "Index Source Artifact",
-  description: "Indexes a source artifact by computing its size, detecting generated status, and recording modification time.",
+  description: "Computes and stores the SHA-256 checksum for a source artifact and links it to the relevant session app.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     filePath: reqStr(),
     language: reqStr(),
     sizeBytes: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateOntologyMetadata = defineCreateObjectAction({
+  objectType: objOntologyMetadata,
+  apiName: "validate-ontology-metadata",
+  displayName: "Validate Ontology Metadata",
+  description: "Executes full ontology validation including Kotoba S-form conformance, SDK manifest checks, and cross-reference integrity.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    ontologyVersion: reqStr(),
+    sdkManifestPath: reqStr(),
+    kotobaSpecPath: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
