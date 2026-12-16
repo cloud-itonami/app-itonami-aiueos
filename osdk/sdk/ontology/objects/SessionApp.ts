@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceArtifact } from './SourceArtifact.js';
 import type { Distribution } from './Distribution.js';
+import type { SourceArtifact } from './SourceArtifact.js';
+import type { MaintainerProfile } from './MaintainerProfile.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +22,7 @@ import type {
 export namespace SessionApp {
   export type PropertyKeys =
     | 'appName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,14 +31,18 @@ export namespace SessionApp {
     | 'governanceStatus'
     | 'isActive'
     | 'lastDeployedAt'
-    | 'sourceRoot'
+    | 'ontologyVerificationState'
+    | 'presenterModule'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bundlingDistribution: $SingleLinkAccessor<Distribution>;
-    readonly owningSourceArtifact: $SingleLinkAccessor<SourceArtifact>;
-    readonly sourceArtifacts: SourceArtifact.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly maintainerProfile: $SingleLinkAccessor<MaintainerProfile>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sessionApp: $SingleLinkAccessor<SourceArtifact>;
+    readonly sessionApps: Distribution.ObjectSet;
   }
 
   export interface Props {
@@ -44,6 +52,12 @@ export namespace SessionApp {
      *   display name: 'AppName'
      */
     readonly appName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +109,21 @@ export namespace SessionApp {
     /**
      *   property status: active
      *
-     *   display name: 'SourceRoot'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceRoot: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PresenterModule'
+     */
+    readonly presenterModule: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -140,8 +166,8 @@ export interface SessionApp extends $ObjectTypeDefinition {
     strictProps: SessionApp.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SessionApp';
-    description: 'A deployable session application within the aiueos dapp shell, containing ClojureScript sources and HTML entry points.';
-    displayName: 'Session Application';
+    description: 'A deployable session application within the aiueos dapp, backed by ClojureScript sources and HTML entry points.';
+    displayName: 'Session App';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -149,15 +175,17 @@ export interface SessionApp extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bundlingDistribution: $ObjectMetadata.Link<Distribution, false>;
-      owningSourceArtifact: $ObjectMetadata.Link<SourceArtifact, false>;
-      sourceArtifacts: $ObjectMetadata.Link<SourceArtifact, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      maintainerProfile: $ObjectMetadata.Link<MaintainerProfile, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sessionApp: $ObjectMetadata.Link<SourceArtifact, false>;
+      sessionApps: $ObjectMetadata.Link<Distribution, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -169,6 +197,12 @@ export interface SessionApp extends $ObjectTypeDefinition {
        *   display name: 'AppName'
        */
       appName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,9 +254,21 @@ export interface SessionApp extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceRoot'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceRoot: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PresenterModule'
+       */
+      presenterModule: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

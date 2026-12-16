@@ -2,7 +2,7 @@
   "actionTypes": {
     "index-source-artifact": {
       "apiName": "index-source-artifact",
-      "description": "Indexes a source artifact by computing its size, detecting generated status, and recording modification time.",
+      "description": "Computes and stores the SHA-256 checksum for a source artifact and links it to the relevant session app.",
       "displayName": "Index Source Artifact",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checksum": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Checksum",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,15 +127,6 @@
             }
           }
         },
-        "isGenerated": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsGenerated",
-          "required": false,
-          "typeClasses": []
-        },
         "language": {
           "dataType": {
             "type": "string"
@@ -133,6 +142,24 @@
           },
           "description": "",
           "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "publish-distribution": {
       "apiName": "publish-distribution",
-      "description": "Marks a distribution package as published and records the publication timestamp.",
+      "description": "Marks a distribution as published, records the publication timestamp, and validates the manifest.",
       "displayName": "Publish Distribution",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -294,12 +330,30 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "register-session-app": {
       "apiName": "register-session-app",
-      "description": "Registers a new session application within the aiueos dapp shell, validating its entry point and source root.",
+      "description": "Registers a new session app with its entry point, presenter module, and initial deployment state.",
       "displayName": "Register Session App",
       "operations": [
         {
@@ -352,6 +406,15 @@
           "description": "",
           "displayName": "AppName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -470,13 +533,31 @@
           "required": false,
           "typeClasses": []
         },
-        "sourceRoot": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceRoot",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "presenterModule": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PresenterModule",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +584,7 @@
     },
     "sync-maintainer-profile": {
       "apiName": "sync-maintainer-profile",
-      "description": "Synchronizes a Hermes maintainer profile's SOUL, config, and cron job definitions against the repository.",
+      "description": "Synchronizes a Hermes maintainer profile by refreshing SOUL, config, and cron job definitions from the repository.",
       "displayName": "Sync Maintainer Profile",
       "operations": [
         {
@@ -512,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "configPath": {
           "dataType": {
             "type": "string"
@@ -628,6 +718,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "profileName": {
           "dataType": {
             "type": "string"
@@ -635,6 +734,15 @@
           "description": "",
           "displayName": "ProfileName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "soulPath": {
@@ -670,7 +778,7 @@
     },
     "validate-computer-example": {
       "apiName": "validate-computer-example",
-      "description": "Runs validation checks on a computer example's EDN config and WAT source for correctness.",
+      "description": "Runs validation checks on a computer example including policy compliance, WASM module integrity, and sandbox configuration.",
       "displayName": "Validate Computer Example",
       "operations": [
         {
@@ -679,21 +787,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "ednConfigPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EdnConfigPath",
           "required": true,
           "typeClasses": []
         },
@@ -792,6 +900,42 @@
           },
           "description": "",
           "displayName": "HasBackingContainer",
+          "required": true,
+          "typeClasses": []
+        },
+        "isSandboxed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSandboxed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyFile": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyFile",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -813,133 +957,319 @@
           "required": true,
           "typeClasses": []
         },
-        "watSourcePath": {
+        "wasmModule": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "WatSourcePath",
-          "required": true,
+          "displayName": "WasmModule",
+          "required": false,
           "typeClasses": []
         }
       },
       "rid": "ri.action.validate-computer-example",
       "status": "ACTIVE"
+    },
+    "validate-ontology-metadata": {
+      "apiName": "validate-ontology-metadata",
+      "description": "Executes full ontology validation including Kotoba S-form conformance, SDK manifest checks, and cross-reference integrity.",
+      "displayName": "Validate Ontology Metadata",
+      "operations": [
+        {
+          "objectTypeApiName": "OntologyMetadata",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isValidated": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsValidated",
+          "required": false,
+          "typeClasses": []
+        },
+        "kotobaSpecPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "KotobaSpecPath",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sdkManifestPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SdkManifestPath",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.validate-ontology-metadata",
+      "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-aiueos under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ComputerExample": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,11 +1278,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencedSources",
+          "apiName": "computerExamples",
           "cardinality": "MANY",
-          "displayName": "referencedSources",
-          "linkTypeRid": "ri.ComputerExample.computer-example-uses-source.SourceArtifact",
-          "objectTypeApiName": "SourceArtifact",
+          "displayName": "computerExamples",
+          "linkTypeRid": "ri.ComputerExample.computer-example-uses-distribution.Distribution",
+          "objectTypeApiName": "Distribution",
           "status": "ACTIVE"
         }
       ],
@@ -960,8 +1290,8 @@
         "aliases": [],
         "apiName": "ComputerExample",
         "datasources": [],
-        "description": "An example configuration and backing container for computer-use scenarios within the aiueos ecosystem.",
-        "displayName": "Computer Use Example",
+        "description": "An example demonstrating computer-use capabilities with backing container, policy, and WASM modules.",
+        "displayName": "Computer Example",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -970,24 +1300,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ComputerExample.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ComputerExample.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ednConfigPath": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EdnConfigPath",
-            "rid": "ri.ComputerExample.ednConfigPath",
+            "displayName": "CreatedAt",
+            "rid": "ri.ComputerExample.createdAt",
             "status": {
               "type": "active"
             },
@@ -1066,6 +1396,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isSandboxed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSandboxed",
+            "rid": "ri.ComputerExample.isSandboxed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ComputerExample.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyFile": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyFile",
+            "rid": "ri.ComputerExample.policyFile",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ComputerExample.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1090,12 +1468,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "watSourcePath": {
+          "wasmModule": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WatSourcePath",
-            "rid": "ri.ComputerExample.watSourcePath",
+            "displayName": "WasmModule",
+            "rid": "ri.ComputerExample.wasmModule",
             "status": {
               "type": "active"
             },
@@ -1112,7 +1490,7 @@
     "Distribution": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1121,20 +1499,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "bundledSessionApps",
-          "cardinality": "MANY",
-          "displayName": "bundledSessionApps",
-          "linkTypeRid": "ri.Distribution.distribution-bundles-session.SessionApp",
+          "apiName": "distribution",
+          "cardinality": "ONE",
+          "displayName": "distribution",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SessionApp.session-app-belongs-to-distribution.Distribution",
           "objectTypeApiName": "SessionApp",
           "status": "ACTIVE"
         },
         {
-          "apiName": "managingProfile",
+          "apiName": "distributionRef3",
           "cardinality": "ONE",
-          "displayName": "managingProfile",
+          "displayName": "distributionRef3",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MaintainerProfile.maintainer-profile-manages-distribution.Distribution",
-          "objectTypeApiName": "MaintainerProfile",
+          "linkTypeRid": "ri.ComputerExample.computer-example-uses-distribution.Distribution",
+          "objectTypeApiName": "ComputerExample",
           "status": "ACTIVE"
         }
       ],
@@ -1142,8 +1521,8 @@
         "aliases": [],
         "apiName": "Distribution",
         "datasources": [],
-        "description": "A distributable package definition for aiueos or awai, specifying build and release metadata.",
-        "displayName": "Distribution Package",
+        "description": "A packaged distribution artifact (e.g., aiueos or awai) that bundles session apps and resources for deployment.",
+        "displayName": "Distribution",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1152,6 +1531,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Distribution.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1248,12 +1639,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Distribution.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "publishedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "PublishedAt",
             "rid": "ri.Distribution.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Distribution.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1306,7 +1721,7 @@
     "MaintainerProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1315,11 +1730,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "managedDistributions",
+          "apiName": "managedSessionApps",
           "cardinality": "MANY",
-          "displayName": "managedDistributions",
-          "linkTypeRid": "ri.MaintainerProfile.maintainer-profile-manages-distribution.Distribution",
-          "objectTypeApiName": "Distribution",
+          "displayName": "managedSessionApps",
+          "linkTypeRid": "ri.MaintainerProfile.maintainer-profile-manages-session-app.SessionApp",
+          "objectTypeApiName": "SessionApp",
           "status": "ACTIVE"
         }
       ],
@@ -1327,7 +1742,7 @@
         "aliases": [],
         "apiName": "MaintainerProfile",
         "datasources": [],
-        "description": "A Hermes maintainer profile defining SOUL, config, cron jobs, and scripts for aiueos operations.",
+        "description": "A Hermes maintainer profile defining SOUL, config, cron jobs, and scripts for automated operations.",
         "displayName": "Maintainer Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1337,6 +1752,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaintainerProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "configPath": {
             "dataType": {
               "type": "string"
@@ -1433,12 +1860,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaintainerProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "profileName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ProfileName",
             "rid": "ri.MaintainerProfile.profileName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaintainerProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1488,10 +1939,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SessionApp": {
+    "OntologyMetadata": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1500,29 +1951,268 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceArtifacts",
+          "apiName": "describedSourceArtifacts",
           "cardinality": "MANY",
-          "displayName": "sourceArtifacts",
-          "linkTypeRid": "ri.SessionApp.session-app-contains-source.SourceArtifact",
+          "displayName": "describedSourceArtifacts",
+          "linkTypeRid": "ri.OntologyMetadata.ontology-metadata-describes-source-artifact.SourceArtifact",
           "objectTypeApiName": "SourceArtifact",
           "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "OntologyMetadata",
+        "datasources": [],
+        "description": "Metadata record describing the OSDK ontology definition, SDK manifest, and Kotoba S-form specification.",
+        "displayName": "Ontology Metadata",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
         },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OntologyMetadata.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.OntologyMetadata.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.OntologyMetadata.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.OntologyMetadata.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.OntologyMetadata.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.OntologyMetadata.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isValidated": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsValidated",
+            "rid": "ri.OntologyMetadata.isValidated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "kotobaSpecPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "KotobaSpecPath",
+            "rid": "ri.OntologyMetadata.kotobaSpecPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OntologyMetadata.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVersion",
+            "rid": "ri.OntologyMetadata.ontologyVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OntologyMetadata.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sdkManifestPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SdkManifestPath",
+            "rid": "ri.OntologyMetadata.sdkManifestPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.OntologyMetadata.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidatedAt",
+            "rid": "ri.OntologyMetadata.validatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.OntologyMetadata.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.OntologyMetadata",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SessionApp": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
         {
-          "apiName": "bundlingDistribution",
-          "cardinality": "ONE",
-          "displayName": "bundlingDistribution",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Distribution.distribution-bundles-session.SessionApp",
+          "apiName": "sessionApps",
+          "cardinality": "MANY",
+          "displayName": "sessionApps",
+          "linkTypeRid": "ri.SessionApp.session-app-belongs-to-distribution.Distribution",
           "objectTypeApiName": "Distribution",
           "status": "ACTIVE"
         },
         {
-          "apiName": "owningSourceArtifact",
+          "apiName": "sessionApp",
           "cardinality": "ONE",
-          "displayName": "owningSourceArtifact",
+          "displayName": "sessionApp",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SourceArtifact.source-artifact-belongs-to-app.SessionApp",
+          "linkTypeRid": "ri.SourceArtifact.source-artifact-feeds-session-app.SessionApp",
           "objectTypeApiName": "SourceArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "maintainerProfile",
+          "cardinality": "ONE",
+          "displayName": "maintainerProfile",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MaintainerProfile.maintainer-profile-manages-session-app.SessionApp",
+          "objectTypeApiName": "MaintainerProfile",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.aiueos-dapp-ontology-to-repository-anchor.SessionApp",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.aiueos-dapp-ontology-to-canonical-parent.SessionApp",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1530,8 +2220,8 @@
         "aliases": [],
         "apiName": "SessionApp",
         "datasources": [],
-        "description": "A deployable session application within the aiueos dapp shell, containing ClojureScript sources and HTML entry points.",
-        "displayName": "Session Application",
+        "description": "A deployable session application within the aiueos dapp, backed by ClojureScript sources and HTML entry points.",
+        "displayName": "Session App",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1546,6 +2236,18 @@
             },
             "displayName": "AppName",
             "rid": "ri.SessionApp.appName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SessionApp.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1648,12 +2350,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceRoot": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceRoot",
-            "rid": "ri.SessionApp.sourceRoot",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SessionApp.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "presenterModule": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PresenterModule",
+            "rid": "ri.SessionApp.presenterModule",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SessionApp.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1694,7 +2420,7 @@
     "SourceArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1703,29 +2429,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingSessionApp",
-          "cardinality": "ONE",
-          "displayName": "containingSessionApp",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SessionApp.session-app-contains-source.SourceArtifact",
-          "objectTypeApiName": "SessionApp",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "referencedByComputerExample",
-          "cardinality": "ONE",
-          "displayName": "referencedByComputerExample",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ComputerExample.computer-example-uses-source.SourceArtifact",
-          "objectTypeApiName": "ComputerExample",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "belongingSessionApps",
+          "apiName": "sourceArtifacts",
           "cardinality": "MANY",
-          "displayName": "belongingSessionApps",
-          "linkTypeRid": "ri.SourceArtifact.source-artifact-belongs-to-app.SessionApp",
+          "displayName": "sourceArtifacts",
+          "linkTypeRid": "ri.SourceArtifact.source-artifact-feeds-session-app.SessionApp",
           "objectTypeApiName": "SessionApp",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ontologyMetadata",
+          "cardinality": "ONE",
+          "displayName": "ontologyMetadata",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OntologyMetadata.ontology-metadata-describes-source-artifact.SourceArtifact",
+          "objectTypeApiName": "OntologyMetadata",
           "status": "ACTIVE"
         }
       ],
@@ -1733,7 +2450,7 @@
         "aliases": [],
         "apiName": "SourceArtifact",
         "datasources": [],
-        "description": "A source file or artifact within the aiueos dapp repository, tracked by path and language.",
+        "description": "A source file or module within the repository that contributes to the build of session apps or distributions.",
         "displayName": "Source Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1743,6 +2460,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SourceArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checksum": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Checksum",
+            "rid": "ri.SourceArtifact.checksum",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1815,18 +2556,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGenerated": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsGenerated",
-            "rid": "ri.SourceArtifact.isGenerated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "language": {
             "dataType": {
               "type": "string"
@@ -1845,6 +2574,30 @@
             },
             "displayName": "LastModifiedAt",
             "rid": "ri.SourceArtifact.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SourceArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SourceArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1893,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "aiueosDappOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "aiueosDappOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.aiueos-dapp-ontology-to-repository-anchor.SessionApp",
+          "objectTypeApiName": "SessionApp",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "aiueosDappOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "aiueosDappOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.aiueos-dapp-ontology-to-canonical-parent.SessionApp",
+          "objectTypeApiName": "SessionApp",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAiueos",
-    "description": "Ontology for the deployable shell of aiueos as an Itonami dapp, covering session apps, distributions, computer examples, and maintainer profiles.",
-    "displayName": "Aiueos Dapp Shell Ontology",
+    "description": "Governed ontology for the aiueos Itonami dapp covering session apps, distributions, source artifacts, computer examples, and maintainer profiles.",
+    "displayName": "Aiueos Dapp Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-aiueos-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

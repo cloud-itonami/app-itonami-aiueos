@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SessionApp } from './SessionApp.js';
-import type { ComputerExample } from './ComputerExample.js';
+import type { OntologyMetadata } from './OntologyMetadata.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,40 @@ import type {
 
 export namespace SourceArtifact {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'checksum'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'filePath'
     | 'governanceStatus'
-    | 'isGenerated'
     | 'language'
     | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sizeBytes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly belongingSessionApps: SessionApp.ObjectSet;
-    readonly containingSessionApp: $SingleLinkAccessor<SessionApp>;
-    readonly referencedByComputerExample: $SingleLinkAccessor<ComputerExample>;
+    readonly ontologyMetadata: $SingleLinkAccessor<OntologyMetadata>;
+    readonly sourceArtifacts: SessionApp.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Checksum'
+     */
+    readonly checksum: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,12 +91,6 @@ export namespace SourceArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsGenerated'
-     */
-    readonly isGenerated: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'Language'
      */
     readonly language: $PropType['string'] | undefined;
@@ -92,6 +100,18 @@ export namespace SourceArtifact {
      *   display name: 'LastModifiedAt'
      */
     readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -140,7 +160,7 @@ export interface SourceArtifact extends $ObjectTypeDefinition {
     strictProps: SourceArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceArtifact';
-    description: 'A source file or artifact within the aiueos dapp repository, tracked by path and language.';
+    description: 'A source file or module within the repository that contributes to the build of session apps or distributions.';
     displayName: 'Source Artifact';
     icon: {
       type: 'blueprint';
@@ -149,20 +169,31 @@ export interface SourceArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      belongingSessionApps: $ObjectMetadata.Link<SessionApp, true>;
-      containingSessionApp: $ObjectMetadata.Link<SessionApp, false>;
-      referencedByComputerExample: $ObjectMetadata.Link<ComputerExample, false>;
+      ontologyMetadata: $ObjectMetadata.Link<OntologyMetadata, false>;
+      sourceArtifacts: $ObjectMetadata.Link<SessionApp, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Checksum'
+       */
+      checksum: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,12 +233,6 @@ export interface SourceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGenerated'
-       */
-      isGenerated: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Language'
        */
       language: $PropertyDef<'string', 'nullable', 'single'>;
@@ -217,6 +242,18 @@ export interface SourceArtifact extends $ObjectTypeDefinition {
        *   display name: 'LastModifiedAt'
        */
       lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

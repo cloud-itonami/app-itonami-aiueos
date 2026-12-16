@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Distribution } from './Distribution.js';
+import type { SessionApp } from './SessionApp.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +17,7 @@ import type {
 
 export namespace MaintainerProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'configPath'
     | 'createdAt'
     | 'cronJobCount'
@@ -25,16 +26,24 @@ export namespace MaintainerProfile {
     | 'executionMode'
     | 'governanceStatus'
     | 'lastSyncedAt'
+    | 'ontologyVerificationState'
     | 'profileName'
+    | 'repositoryAnchorId'
     | 'soulPath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedDistributions: Distribution.ObjectSet;
+    readonly managedSessionApps: SessionApp.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +95,21 @@ export namespace MaintainerProfile {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProfileName'
      */
     readonly profileName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface MaintainerProfile extends $ObjectTypeDefinition {
     strictProps: MaintainerProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaintainerProfile';
-    description: 'A Hermes maintainer profile defining SOUL, config, cron jobs, and scripts for aiueos operations.';
+    description: 'A Hermes maintainer profile defining SOUL, config, cron jobs, and scripts for automated operations.';
     displayName: 'Maintainer Profile';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface MaintainerProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedDistributions: $ObjectMetadata.Link<Distribution, true>;
+      managedSessionApps: $ObjectMetadata.Link<SessionApp, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +236,21 @@ export interface MaintainerProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProfileName'
        */
       profileName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

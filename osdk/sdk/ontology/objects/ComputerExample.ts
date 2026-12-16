@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceArtifact } from './SourceArtifact.js';
+import type { Distribution } from './Distribution.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,39 @@ import type {
 
 export namespace ComputerExample {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'ednConfigPath'
     | 'egressPermitted'
     | 'entityId'
     | 'exampleName'
     | 'executionMode'
     | 'governanceStatus'
     | 'hasBackingContainer'
+    | 'isSandboxed'
+    | 'ontologyVerificationState'
+    | 'policyFile'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'watSourcePath';
+    | 'wasmModule';
 
   export interface Links {
-    readonly referencedSources: SourceArtifact.ObjectSet;
+    readonly computerExamples: Distribution.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EdnConfigPath'
+     *   display name: 'CreatedAt'
      */
-    readonly ednConfigPath: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +89,30 @@ export namespace ComputerExample {
     /**
      *   property status: active
      *
+     *   display name: 'IsSandboxed'
+     */
+    readonly isSandboxed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PolicyFile'
+     */
+    readonly policyFile: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -97,9 +125,9 @@ export namespace ComputerExample {
     /**
      *   property status: active
      *
-     *   display name: 'WatSourcePath'
+     *   display name: 'WasmModule'
      */
-    readonly watSourcePath: $PropType['string'] | undefined;
+    readonly wasmModule: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,8 +158,8 @@ export interface ComputerExample extends $ObjectTypeDefinition {
     strictProps: ComputerExample.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ComputerExample';
-    description: 'An example configuration and backing container for computer-use scenarios within the aiueos ecosystem.';
-    displayName: 'Computer Use Example';
+    description: 'An example demonstrating computer-use capabilities with backing container, policy, and WASM modules.';
+    displayName: 'Computer Example';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,13 +167,13 @@ export interface ComputerExample extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencedSources: $ObjectMetadata.Link<SourceArtifact, true>;
+      computerExamples: $ObjectMetadata.Link<Distribution, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +182,15 @@ export interface ComputerExample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EdnConfigPath'
+       *   display name: 'CreatedAt'
        */
-      ednConfigPath: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +230,30 @@ export interface ComputerExample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsSandboxed'
+       */
+      isSandboxed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PolicyFile'
+       */
+      policyFile: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -214,9 +266,9 @@ export interface ComputerExample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WatSourcePath'
+       *   display name: 'WasmModule'
        */
-      watSourcePath: $PropertyDef<'string', 'nullable', 'single'>;
+      wasmModule: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ComputerExample';
     status: 'ACTIVE';

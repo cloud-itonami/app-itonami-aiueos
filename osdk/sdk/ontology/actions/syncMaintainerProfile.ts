@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncMaintainerProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     configPath: {
       displayName: 'ConfigPath';
       multiplicity: false;
@@ -59,10 +65,22 @@ export namespace syncMaintainerProfile {
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     profileName: {
       displayName: 'ProfileName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     soulPath: {
@@ -86,9 +104,11 @@ export namespace syncMaintainerProfile {
   };
 
   /**
-   * Synchronizes a Hermes maintainer profile's SOUL, config, and cron job definitions against the repository.
+   * Synchronizes a Hermes maintainer profile by refreshing SOUL, config, and cron job definitions from the repository.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly configPath: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -105,7 +125,11 @@ export namespace syncMaintainerProfile {
 
     readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly profileName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly soulPath: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace syncMaintainerProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synchronizes a Hermes maintainer profile's SOUL, config, and cron job definitions against the repository.
+     * Synchronizes a Hermes maintainer profile by refreshing SOUL, config, and cron job definitions from the repository.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncMaintainerProfile.Params,
@@ -132,12 +156,13 @@ export namespace syncMaintainerProfile {
 }
 
 /**
- * Synchronizes a Hermes maintainer profile's SOUL, config, and cron job definitions against the repository.
+ * Synchronizes a Hermes maintainer profile by refreshing SOUL, config, and cron job definitions from the repository.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} configPath
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} [cronJobCount]
@@ -146,7 +171,9 @@ export namespace syncMaintainerProfile {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} profileName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} soulPath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace syncMaintainerProfile {
 export interface syncMaintainerProfile extends ActionDefinition<syncMaintainerProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncMaintainerProfile';
-    description: "Synchronizes a Hermes maintainer profile's SOUL, config, and cron job definitions against the repository.";
+    description: 'Synchronizes a Hermes maintainer profile by refreshing SOUL, config, and cron job definitions from the repository.';
     displayName: 'Sync Maintainer Profile';
     modifiedEntities: {
       MaintainerProfile: {
